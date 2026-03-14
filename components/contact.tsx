@@ -77,8 +77,8 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Email</p>
-                  <a href="mailto:hello@muralidharan.com" className="text-foreground font-bold hover:text-accent transition-colors">
-                    hello@muralidharan.com
+                  <a href="mailto:muraliofficial1330@gmail.com" className="text-foreground font-bold hover:text-accent transition-colors">
+                    muraliofficial1330@gmail.com
                   </a>
                 </div>
               </div>
@@ -88,14 +88,14 @@ export function Contact() {
               <p className="text-sm font-bold text-accent uppercase">Connect</p>
               <div className="flex gap-4">
                 {[
-                  { name: 'LinkedIn', url: '#' },
-                  { name: 'Twitter', url: '#' },
-                  { name: 'GitHub', url: '#' },
-                  { name: 'Instagram', url: '#' },
+                  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/muralidharan-t-95b279295/' },
+                  { name: 'GitHub', url: 'https://github.com/Muralidharan13' },
                 ].map((social) => (
                   <a
                     key={social.name}
                     href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="px-4 py-2 bg-card border border-border rounded-lg text-muted-foreground hover:text-accent hover:border-accent transition-colors text-sm font-medium"
                   >
                     {social.name}

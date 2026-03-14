@@ -31,17 +31,24 @@ export function Footer() {
 
           {/* Social */}
           <div className="space-y-2">
-            <p className="font-bold text-foreground text-sm uppercase tracking-widest">Follow</p>
-            <div className="flex gap-4">
-              {['LinkedIn', 'Twitter', 'GitHub'].map((social) => (
-                <a
-                  key={social}
-                  href="#"
-                  className="text-muted-foreground hover:text-accent transition-colors text-sm"
-                >
-                  {social}
-                </a>
-              ))}
+            <p className="font-bold text-foreground text-sm uppercase tracking-widest">Connect</p>
+            <div className="flex flex-col gap-2">
+              <a
+                href="https://www.linkedin.com/in/muralidharan-t-95b279295/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-accent transition-colors text-sm"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/Muralidharan13"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-accent transition-colors text-sm"
+              >
+                GitHub
+              </a>
             </div>
           </div>
         </div>
