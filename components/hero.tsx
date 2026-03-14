@@ -10,69 +10,66 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-      {/* Background gradient effect */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
-      </div>
-
-      {/* Large background text */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <div className="text-7xl md:text-9xl font-black text-foreground/5 select-none whitespace-nowrap">
-          PORTFOLIO
+    <section className="relative min-h-screen w-full overflow-hidden bg-background flex items-center justify-center pt-20">
+      {/* Background animated text */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="text-center">
+          <h1
+            className={`text-9xl md:text-9xl font-black text-muted/20 opacity-0 transition-opacity duration-1000 ${
+              isLoaded ? 'opacity-100' : ''
+            }`}
+            style={{ letterSpacing: '-0.02em', textTransform: 'uppercase' }}
+          >
+            PORTFOLIO
+          </h1>
         </div>
       </div>
 
       {/* Main content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className={`transition-all duration-1000 ${isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          {/* Subtitle with accent */}
-          <div className="inline-block mb-8">
-            <span className="px-4 py-2 rounded-full border border-primary/30 text-primary text-sm font-medium">
-              Web Developer & Digital Marketing Specialist
-            </span>
-          </div>
-
-          {/* Main heading */}
-          <h1 className="text-6xl md:text-7xl font-black mb-6 text-foreground leading-tight">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-6">
+        <div className={`space-y-4 opacity-0 transition-all duration-1000 ${isLoaded ? 'opacity-100' : 'translate-y-10'}`}>
+          <p className="text-accent text-lg font-medium tracking-widest uppercase">Welcome</p>
+          <h2 className="text-5xl md:text-7xl font-black text-foreground leading-tight text-balance">
             Muralidharan
-          </h1>
-
-          {/* Descriptive text */}
-          <p className="text-lg md:text-xl text-foreground/70 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Crafting digital experiences with modern web technologies and strategic marketing insights. Let's build something extraordinary together.
+          </h2>
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto text-balance">
+            Web Developer & Digital Marketing Specialist
           </p>
+        </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a
-              href="#projects"
-              className="px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover-glow transition-all inline-block"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-3 rounded-lg border-2 border-primary text-primary font-semibold hover-glow transition-all inline-block"
-            >
-              Let's Talk
-            </a>
-          </div>
+        <div
+          className={`pt-8 opacity-0 transition-all duration-1000 delay-300 ${
+            isLoaded ? 'opacity-100' : 'translate-y-10'
+          }`}
+        >
+          <a
+            href="#projects"
+            className="inline-flex items-center justify-center px-8 py-3 bg-accent text-accent-foreground font-bold rounded-lg hover:shadow-lg hover-glow transition-all duration-300 group"
+          >
+            View My Work
+            <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+        </div>
+      </div>
 
-          {/* Scroll indicator */}
-          <div className="flex justify-center pt-8">
-            <div className="animate-bounce">
-              <svg
-                className="w-6 h-6 text-primary"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
-            </div>
-          </div>
+      {/* Scroll indicator */}
+      <div
+        className={`absolute bottom-8 left-1/2 -translate-x-1/2 opacity-0 transition-all duration-1000 delay-500 ${
+          isLoaded ? 'opacity-100' : ''
+        }`}
+      >
+        <div className="animate-bounce">
+          <svg
+            className="w-6 h-6 text-accent"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
         </div>
       </div>
     </section>

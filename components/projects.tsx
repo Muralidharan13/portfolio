@@ -1,117 +1,128 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+
 export function Projects() {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   const projects = [
     {
       title: 'E-Commerce Platform',
-      description: 'Full-stack e-commerce solution with real-time inventory management and advanced analytics.',
-      tags: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2024',
+      description: 'Full-stack e-commerce solution with real-time inventory management and payment integration',
+      tags: ['Next.js', 'React', 'PostgreSQL', 'Stripe'],
+      image: 'bg-gradient-to-br from-cyan-500/20 to-blue-600/20',
     },
     {
-      title: 'SaaS Analytics Dashboard',
-      description: 'Interactive dashboard for real-time data visualization with custom reporting capabilities.',
-      tags: ['Next.js', 'TypeScript', 'D3.js', 'AWS'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2024',
+      title: 'SaaS Dashboard',
+      description: 'Analytics dashboard for B2B clients with real-time data visualization and reporting',
+      tags: ['React', 'TypeScript', 'D3.js', 'Node.js'],
+      image: 'bg-gradient-to-br from-purple-500/20 to-pink-600/20',
     },
     {
-      title: 'Digital Marketing Platform',
-      description: 'All-in-one marketing automation tool for campaign management and performance tracking.',
-      tags: ['React', 'Firebase', 'Express', 'Machine Learning'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2023',
+      title: 'Mobile App Design',
+      description: 'Cross-platform mobile application with intuitive user interface and smooth animations',
+      tags: ['React Native', 'Firebase', 'UI/UX'],
+      image: 'bg-gradient-to-br from-green-500/20 to-emerald-600/20',
     },
     {
-      title: 'Mobile App Development',
-      description: 'Cross-platform mobile application with seamless sync across devices.',
-      tags: ['React Native', 'Firebase', 'Redux', 'Analytics'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2023',
+      title: 'Brand Website',
+      description: 'Modern marketing website with SEO optimization and conversion-focused design',
+      tags: ['Next.js', 'Tailwind CSS', 'SEO', 'Performance'],
+      image: 'bg-gradient-to-br from-orange-500/20 to-red-600/20',
     },
     {
-      title: 'Brand Website Redesign',
-      description: 'Modern, responsive website redesign that increased engagement by 150%.',
-      tags: ['Next.js', 'Tailwind CSS', 'CMS Integration', 'SEO'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2023',
+      title: 'Content Management System',
+      description: 'Headless CMS with advanced content scheduling and multi-language support',
+      tags: ['Node.js', 'MongoDB', 'GraphQL', 'React'],
+      image: 'bg-gradient-to-br from-indigo-500/20 to-purple-600/20',
     },
     {
-      title: 'AI Content Generator',
-      description: 'Intelligent content creation tool powered by advanced language models.',
-      tags: ['Next.js', 'OpenAI API', 'TypeScript', 'Stripe'],
-      image: 'bg-gradient-to-br from-primary/20 to-primary/5',
-      year: '2024',
+      title: 'Digital Marketing Suite',
+      description: 'Integrated platform for email campaigns, social media management, and analytics',
+      tags: ['React', 'AWS', 'Node.js', 'PostgreSQL'],
+      image: 'bg-gradient-to-br from-pink-500/20 to-rose-600/20',
     },
   ]
 
   return (
-    <section id="projects" className="py-24 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="mb-16">
-          <h2 className="text-5xl md:text-6xl font-black mb-4 text-foreground">
-            Featured Work
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="py-24 px-6 bg-background"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className={`space-y-4 mb-16 transition-all duration-1000 ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}>
+          <p className="text-accent text-sm font-medium tracking-widest uppercase">Featured Work</p>
+          <h2 className="text-5xl md:text-6xl font-black text-foreground">
+            Selected <span className="text-accent">Projects</span>
           </h2>
-          <div className="w-24 h-1 bg-primary rounded-full"></div>
         </div>
 
-        {/* Projects grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className={`grid md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-1000 ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}>
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group rounded-lg border border-border overflow-hidden bg-card hover-glow transition-all duration-300 cursor-pointer"
+              className="group bg-card rounded-xl border border-border overflow-hidden hover:border-accent transition-all duration-300 hover-glow cursor-pointer"
+              style={{ animationDelay: `${index * 50}ms` }}
             >
-              {/* Project image placeholder */}
-              <div className={`${project.image} h-48 relative overflow-hidden`}>
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {/* Project Image */}
+              <div className={`w-full h-48 ${project.image} relative overflow-hidden`}>
+                <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent group-hover:from-accent/20 transition-all duration-300" />
               </div>
 
-              {/* Project content */}
-              <div className="p-6">
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs font-medium text-primary/60">{project.year}</span>
-                </div>
-
-                <p className="text-foreground/70 text-sm mb-4 line-clamp-2">
+              {/* Project Info */}
+              <div className="p-6 space-y-4">
+                <h3 className="text-xl font-bold text-foreground group-hover:text-accent transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   {project.description}
                 </p>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 pt-4">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary font-medium"
+                      className="px-3 py-1 bg-secondary text-muted-foreground text-xs rounded-full border border-border group-hover:border-accent group-hover:text-accent transition-colors"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
+              </div>
 
-                {/* View project link */}
-                <button className="mt-4 w-full py-2 px-4 rounded-lg border border-primary/30 text-primary hover:bg-primary/10 transition-all font-medium text-sm">
-                  View Project →
-                </button>
+              {/* Hover arrow */}
+              <div className="px-6 pb-4">
+                <div className="inline-flex items-center text-accent text-sm font-bold group-hover:translate-x-1 transition-transform">
+                  View Project <span className="ml-2">→</span>
+                </div>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* CTA */}
-        <div className="mt-16 text-center">
-          <p className="text-foreground/70 mb-6">Want to see more?</p>
-          <a
-            href="#contact"
-            className="inline-block px-8 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover-glow transition-all"
-          >
-            Start Your Project
-          </a>
         </div>
       </div>
     </section>

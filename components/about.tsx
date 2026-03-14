@@ -1,78 +1,86 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
+
 export function About() {
-  const skills = [
-    { category: 'Frontend', skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
-    { category: 'Backend', skills: ['Node.js', 'Express', 'PostgreSQL', 'API Design'] },
-    { category: 'Marketing', skills: ['SEO', 'Content Strategy', 'Analytics', 'Brand Growth'] },
-    { category: 'Tools', skills: ['Git', 'Figma', 'AWS', 'Docker'] },
-  ]
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.unobserve(entry.target)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <section id="about" className="py-24 bg-secondary/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="mb-16">
-          <h2 className="text-5xl md:text-6xl font-black mb-4 text-foreground">
-            About Me
-          </h2>
-          <div className="w-24 h-1 bg-primary rounded-full"></div>
-        </div>
+    <section
+      id="about"
+      ref={sectionRef}
+      className="py-24 px-6 bg-background"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className={`grid md:grid-cols-2 gap-12 items-center transition-all duration-1000 ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}>
+          {/* Left content */}
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <p className="text-accent text-sm font-medium tracking-widest uppercase">About Me</p>
+              <h2 className="text-5xl md:text-6xl font-black text-foreground">
+                Building Digital
+                <span className="text-accent"> Experiences</span>
+              </h2>
+            </div>
 
-        {/* About content */}
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
-          <div>
-            <p className="text-lg text-foreground/80 mb-6 leading-relaxed">
-              I'm a passionate web developer and digital marketing specialist with 5+ years of experience creating digital solutions that drive real business results.
-            </p>
-            <p className="text-lg text-foreground/80 mb-6 leading-relaxed">
-              My approach combines technical excellence with strategic thinking, ensuring every project I work on is not just beautiful, but also highly effective at achieving business goals.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              When I'm not coding or strategizing, you'll find me exploring new technologies, contributing to open source, or sharing insights on digital trends.
-            </p>
-          </div>
+            <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
+              <p>
+                I'm a passionate web developer and digital marketing specialist with a keen eye for design and user experience. With over 5 years of experience, I've helped businesses transform their digital presence.
+              </p>
+              <p>
+                My expertise spans frontend development, performance optimization, and strategic digital marketing campaigns. I believe in creating not just beautiful websites, but functional, accessible digital products.
+              </p>
+            </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 gap-6">
-            <div className="p-6 rounded-lg bg-background/50 border border-primary/20 hover-glow">
-              <div className="text-4xl font-black text-primary mb-2">50+</div>
-              <p className="text-foreground/70 font-medium">Projects Completed</p>
-            </div>
-            <div className="p-6 rounded-lg bg-background/50 border border-primary/20 hover-glow">
-              <div className="text-4xl font-black text-primary mb-2">30+</div>
-              <p className="text-foreground/70 font-medium">Happy Clients</p>
-            </div>
-            <div className="p-6 rounded-lg bg-background/50 border border-primary/20 hover-glow">
-              <div className="text-4xl font-black text-primary mb-2">5+</div>
-              <p className="text-foreground/70 font-medium">Years Experience</p>
-            </div>
-            <div className="p-6 rounded-lg bg-background/50 border border-primary/20 hover-glow">
-              <div className="text-4xl font-black text-primary mb-2">100%</div>
-              <p className="text-foreground/70 font-medium">Client Satisfaction</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Skills */}
-        <div>
-          <h3 className="text-2xl font-bold mb-8 text-foreground">Technical Skills</h3>
-          <div className="grid md:grid-cols-4 gap-6">
-            {skills.map((skillGroup) => (
-              <div
-                key={skillGroup.category}
-                className="p-6 rounded-lg bg-background/50 border border-primary/20 hover-glow"
-              >
-                <h4 className="text-lg font-bold text-primary mb-4">{skillGroup.category}</h4>
-                <ul className="space-y-2">
-                  {skillGroup.skills.map((skill) => (
-                    <li key={skill} className="text-foreground/70 text-sm">
-                      • {skill}
-                    </li>
-                  ))}
-                </ul>
+            <div className="grid grid-cols-2 gap-4 pt-4">
+              <div className="space-y-2">
+                <p className="text-3xl font-black text-accent">50+</p>
+                <p className="text-muted-foreground text-sm">Projects Completed</p>
               </div>
-            ))}
+              <div className="space-y-2">
+                <p className="text-3xl font-black text-accent">40+</p>
+                <p className="text-muted-foreground text-sm">Happy Clients</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right - Tech Stack */}
+          <div className="bg-card rounded-2xl p-8 border border-border hover-glow">
+            <h3 className="text-2xl font-bold text-foreground mb-6">Tech Stack</h3>
+            <div className="space-y-4">
+              {[
+                { category: 'Frontend', skills: 'React, Next.js, TypeScript, Tailwind CSS' },
+                { category: 'Backend', skills: 'Node.js, Express, PostgreSQL, APIs' },
+                { category: 'Tools', skills: 'Git, Docker, Figma, Vercel' },
+                { category: 'Marketing', skills: 'SEO, Analytics, Content Strategy' },
+              ].map((item) => (
+                <div key={item.category} className="space-y-2">
+                  <p className="font-bold text-accent text-sm">{item.category}</p>
+                  <p className="text-muted-foreground text-sm">{item.skills}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
