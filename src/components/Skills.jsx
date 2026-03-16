@@ -1,4 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
+import { 
+  Code2, 
+  Terminal, 
+  Database, 
+  Cpu, 
+  Globe, 
+  Layout, 
+  Layers, 
+  Zap,
+  BookOpen,
+  Framer,
+  GitBranch,
+  Flame,
+  Wind
+} from 'lucide-react'
+
+const techStack = [
+  { name: 'HTML5', icon: <div className="text-[#E34F26]"><Globe className="w-8 h-8" /></div>, category: 'Frontend' },
+  { name: 'CSS3', icon: <div className="text-[#1572B6]"><Layout className="w-8 h-8" /></div>, category: 'Frontend' },
+  { name: 'JavaScript', icon: <div className="text-[#F7DF1E]"><Code2 className="w-8 h-8" /></div>, category: 'Frontend' },
+  { name: 'React', icon: <div className="text-[#61DAFB]"><Zap className="w-8 h-8" /></div>, category: 'Library' },
+  { name: 'Redux', icon: <div className="text-[#764ABC]"><Layers className="w-8 h-8" /></div>, category: 'State' },
+  { name: 'Tailwind', icon: <div className="text-[#06B6D4]"><Wind className="w-8 h-8" /></div>, category: 'Styling' },
+  { name: 'Framer', icon: <div className="text-[#0055FF]"><Framer className="w-8 h-8" /></div>, category: 'Motion' },
+  { name: 'Git', icon: <div className="text-[#F05032]"><GitBranch className="w-8 h-8" /></div>, category: 'Version' },
+  { name: 'Firebase', icon: <div className="text-[#FFCA28]"><Flame className="w-8 h-8" /></div>, category: 'Backend' },
+  { name: 'Node.js', icon: <div className="text-[#339933]"><Terminal className="w-8 h-8" /></div>, category: 'Runtime' },
+  { name: 'C#', icon: <div className="text-[#239120]"><Cpu className="w-8 h-8" /></div>, category: 'Language' },
+  { name: 'SQL Server', icon: <div className="text-[#CC2927]"><Database className="w-8 h-8" /></div>, category: 'Database' },
+]
 
 const services = [
   {
@@ -18,8 +48,8 @@ const services = [
   },
   {
     index: 'S-04',
-    title: 'Digital Strategy',
-    description: 'Distilling complex market signals into tactical digital products.',
+    title: 'Expert Coaching',
+    description: 'Empowering the next generation of developers through hands-on full-stack training.',
   },
 ]
 
@@ -43,31 +73,61 @@ export function Skills() {
   }, [])
 
   return (
-    <section id="services" ref={sectionRef} className="py-32 px-6 relative overflow-hidden bg-background">
+    <section id="skills" ref={sectionRef} className="py-32 px-6 relative overflow-hidden bg-background">
       <div className="absolute inset-0 pixel-grid opacity-5" />
       
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20">
           <div className="space-y-4">
             <div className="h-1 w-20 bg-accent rounded-full" />
-            <p className="text-accent text-[10px] font-black uppercase tracking-[0.5em]">Capabilities</p>
+            <p className="text-accent text-[10px] font-black uppercase tracking-[0.5em]">Inventory</p>
             <h2 className="text-6xl md:text-8xl font-black text-foreground tracking-tighter leading-none">
-              STR<span className="text-gradient-accent">EAM</span>
+              SK<span className="text-gradient-accent">ILLS</span>
             </h2>
           </div>
           <p className="text-muted-foreground max-w-xs text-lg font-light leading-tight italic">
-            "A stream of technical services designed for the non-linear web."
+            "A specialized toolkit engineered for high-performance scale."
           </p>
         </div>
 
+        {/* 3D Tech Stack Grid */}
+        <div className="flex flex-wrap justify-center gap-8 md:gap-12 mb-40">
+          {techStack.map((skill, index) => (
+            <div 
+              key={skill.name}
+              className={`group flex flex-col items-center transition-all duration-1000 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
+              <div className="w-24 h-24 glass-poly mb-4">
+                <div className="glass-poly-inner flex items-center justify-center p-4">
+                  <div className="group-hover:scale-110 transition-transform duration-500">
+                    {skill.icon}
+                  </div>
+                </div>
+              </div>
+              <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white/40 group-hover:text-accent transition-colors">
+                {skill.name}
+              </h4>
+            </div>
+          ))}
+        </div>
+
+        {/* Services / Expertise */}
         <div className="space-y-4">
+          <div className="mb-10">
+            <p className="text-accent text-[10px] font-black uppercase tracking-[0.5em] mb-2">Domain Expertise</p>
+            <div className="h-px w-full bg-white/5" />
+          </div>
+          
           {services.map((service, index) => (
             <div
               key={service.index}
               className={`group relative py-12 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-10 transition-all duration-1000 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              style={{ transitionDelay: `${index * 150 + 1200}ms` }}
             >
               <div className="flex items-center gap-10">
                 <span className="text-accent text-[10px] font-black tracking-[0.3em] font-mono opacity-40 group-hover:opacity-100 transition-opacity">

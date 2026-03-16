@@ -148,6 +148,33 @@
     animation: shimmer 3s infinite;
   }
 
+  /* crystalline/Poly Effect */
+  .glass-poly {
+    @apply relative flex items-center justify-center transition-all duration-700;
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .glass-poly::before {
+    content: '';
+    @apply absolute inset-0 opacity-20 pointer-events-none;
+    background: linear-gradient(45deg, transparent 50%, white 50%),
+                linear-gradient(-45deg, transparent 50%, white 50%);
+    background-size: 10px 10px;
+  }
+
+  .glass-poly:hover {
+    @apply scale-110 -translate-y-2;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+  }
+
+  .glass-poly-inner {
+    @apply absolute inset-1 bg-background/80;
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  }
+
   /* Custom Smooth Scroll */
   html {
     scroll-behavior: smooth;

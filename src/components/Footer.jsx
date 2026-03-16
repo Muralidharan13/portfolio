@@ -9,9 +9,11 @@ export function Footer() {
         <div className="grid lg:grid-cols-4 gap-12 mb-20">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-6">
-            <h3 className="text-4xl font-black text-foreground tracking-tighter">MURALI</h3>
-            <p className="text-muted-foreground text-lg font-light max-w-sm">
-              Architecting the future of digital experiences through technical excellence and visionary design.
+            <h3 className="text-xl font-black text-foreground tracking-tighter">
+              Muralidharan<span className="text-muted-foreground/50 font-light">'s Portfolio</span>
+            </h3>
+            <p className="text-muted-foreground text-sm font-light max-w-sm leading-relaxed">
+              Architecting digital experiences through technical precision and visionary design.
             </p>
             <div className="flex gap-4">
               {['LinkedIn', 'GitHub'].map(social => (
@@ -32,7 +34,10 @@ export function Footer() {
             <ul className="space-y-4">
               {['About', 'Projects', 'Skills', 'Contact'].map((link) => (
                 <li key={link}>
-                  <Link to={link === 'Projects' ? '/projects' : link === 'Contact' ? '/contact' : `/#${link.toLowerCase()}`} className="text-muted-foreground hover:text-accent transition-all text-sm font-light">
+                  <Link 
+                    to={link === 'Projects' ? '/projects' : link === 'Contact' ? '/contact' : `/#${link.toLowerCase()}`} 
+                    className="text-muted-foreground hover:text-accent transition-all text-sm font-light"
+                  >
                     {link}
                   </Link>
                 </li>
@@ -54,17 +59,10 @@ export function Footer() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-white/5 to-transparent mb-12" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-muted-foreground text-xs font-light tracking-widest">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-6">
+          <p className="text-muted-foreground text-[10px] font-bold uppercase tracking-[0.5em] opacity-50">
             © {currentYear} MURALIDHARAN. ARCHITECTING DIGITAL EXCELLENCE.
           </p>
-          <div className="flex gap-8">
-            {['Privacy', 'Legal', 'Imprint'].map(item => (
-              <a key={item} href="#" className="text-muted-foreground hover:text-foreground text-[10px] font-bold uppercase tracking-[0.2em] transition-colors">
-                {item}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>
