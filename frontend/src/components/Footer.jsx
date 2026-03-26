@@ -24,14 +24,6 @@ export function Footer() {
               >
                 LinkedIn
               </a>
-              <a
-                href="https://github.com/Muralidharan13"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-card shadow-sm border border-border rounded-lg text-xs font-bold uppercase tracking-wide hover:text-primary transition-colors"
-              >
-                GitHub
-              </a>
             </div>
           </div>
 
@@ -39,7 +31,7 @@ export function Footer() {
           <div className="space-y-6">
             <p className="font-semibold text-foreground text-xs uppercase tracking-wide">Navigation</p>
             <ul className="space-y-4">
-              {['About', 'Projects', 'Skills', 'Contact'].map((link) => (
+              {['About', 'Projects', 'Contact'].map((link) => (
                 <li key={link}>
                   <Link 
                     to={link === 'Projects' ? '/projects' : link === 'Contact' ? '/contact' : `/#${link.toLowerCase()}`} 
