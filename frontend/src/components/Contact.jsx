@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Send, MapPin } from 'lucide-react'
+import { Mail, Send, MapPin, Phone } from 'lucide-react'
 
 export function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' })
@@ -15,32 +15,31 @@ export function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSubmitMessage('Preparing secure channel...')
+    setSubmitMessage('Preparing transmission...')
 
     try {
       // 1. Email Integration (Web3Forms)
-      const response = await fetch('https://api.web3forms.com/submit', {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          access_key: 'YOUR_ACCESS_KEY_HERE', // User: Get key from web3forms.com
+          access_key: 'YOUR_ACCESS_KEY_HERE',
           name: formState.name,
           email: formState.email,
           message: formState.message,
           subject: 'New Portfolio Inquiry from ' + formState.name,
-          to_email: 'muraliofficial1330@gmail.com'
+          to_email: 'muralidharant1330@gmail.com'
         })
       })
 
       // 2. WhatsApp Integration
-      const phoneNumber = '8220626259'
-      const text = `*New Lead from Portfolio*%0A%0A*Name:* ${formState.name}%0A*Email:* ${formState.email}%0A*Message:* ${formState.message}`
+      const phoneNumber = '9092624386'
+      const text = `*New Inquiry from Portfolio*%0A%0A*Name:* ${formState.name}%0A*Email:* ${formState.email}%0A*Message:* ${formState.message}`
       const whatsappUrl = `https://wa.me/91${phoneNumber}?text=${text}`
 
-      // Open WhatsApp in a new tab
       window.open(whatsappUrl, '_blank')
       
       setSubmitMessage('Syncing transmission channels...')
@@ -48,13 +47,13 @@ export function Contact() {
       setTimeout(() => {
         setFormState({ name: '', email: '', message: '' })
         setIsSubmitting(false)
-        setSubmitMessage('Transmission complete! Signal sent to WhatsApp & Email.')
+        setSubmitMessage('Transmission complete! Message dispatched to Email & WhatsApp.')
         setTimeout(() => setSubmitMessage(''), 4000)
       }, 1500)
     } catch (error) {
       console.error('Submission error:', error)
       setIsSubmitting(false)
-      setSubmitMessage('Transmission failed. Standard fallback: muraliofficial1330@gmail.com')
+      setSubmitMessage('Transmission failed. Direct email: muralidharant1330@gmail.com')
       setTimeout(() => setSubmitMessage(''), 5000)
     }
   }
@@ -74,13 +73,13 @@ export function Contact() {
           >
             <div className="space-y-6">
               <div className="inline-block px-4 py-1.5 bg-primary/20 rounded-full mb-2">
-                <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em]">Open Link</p>
+                <p className="text-primary text-[10px] font-black uppercase tracking-[0.5em]">Get In Touch</p>
               </div>
               <h2 className="text-6xl md:text-8xl font-black text-foreground tracking-tighter leading-none">
                 CON<span className="text-primary">NECT</span>
               </h2>
               <p className="text-muted-foreground text-xl font-light max-w-md pt-4">
-                "Ready to scale your digital presence? Let's collaborate to build your next growth engine."
+                "Open for high-impact software engineering roles, microservices architecture, and technical collaborations."
               </p>
             </div>
 
@@ -91,7 +90,21 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-2">Email</p>
-                  <a href="mailto:muraliofficial1330@gmail.com" className="text-xl font-bold text-foreground tracking-tight underline decoration-primary/30 underline-offset-4 decoration-2 hover:text-primary transition-colors block">muraliofficial1330@gmail.com</a>
+                  <a href="mailto:muralidharant1330@gmail.com" className="text-xl font-bold text-foreground tracking-tight underline decoration-primary/30 underline-offset-4 decoration-2 hover:text-primary transition-colors block">
+                    muralidharant1330@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-6 group">
+                <div className="w-16 h-16 bg-card shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:-translate-y-1 transition-all duration-300">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-2">Phone</p>
+                  <a href="tel:+919092624386" className="text-xl font-bold text-foreground tracking-tight hover:text-primary transition-colors block">
+                    +91 9092624386
+                  </a>
                 </div>
               </div>
 
@@ -101,12 +114,12 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-2">Location</p>
-                  <p className="text-xl font-bold text-foreground tracking-tight">Global Remote</p>
+                  <p className="text-xl font-bold text-foreground tracking-tight">Chennai, India</p>
                 </div>
               </div>
             </div>
 
-            <div className="pt-10 flex gap-6">
+            <div className="pt-6 flex gap-6">
               <a href="https://www.linkedin.com/in/muralidharan-t-95b279295/" target="_blank" rel="noopener noreferrer" className="px-6 py-2 rounded-full border border-border text-sm font-bold uppercase tracking-wide text-foreground bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all shadow-sm">LinkedIn</a>
             </div>
           </motion.div>

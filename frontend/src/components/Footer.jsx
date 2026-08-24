@@ -10,10 +10,10 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2 space-y-6">
             <h3 className="text-xl font-semibold text-foreground tracking-tight">
-              Muralidharan<span className="text-muted-foreground/50 font-light">'s Portfolio</span>
+              Muralidharan T<span className="text-muted-foreground/50 font-light">'s Portfolio</span>
             </h3>
             <p className="text-muted-foreground text-sm font-light max-w-sm leading-relaxed">
-              Architecting digital experiences through technical precision and visionary design.
+              Software Engineer specializing in Java, Spring Boot, Microservices, Kafka, and React.js enterprise solutions.
             </p>
             <div className="flex gap-4">
               <a

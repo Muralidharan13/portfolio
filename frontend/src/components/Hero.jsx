@@ -19,7 +19,7 @@ export function Hero() {
             className="inline-block px-6 py-2 bg-primary/20 rounded-full shadow-sm border border-primary/20"
           >
             <span className="text-primary text-sm font-bold uppercase tracking-wide">
-              Welcome
+              Java Full Stack & Microservices Engineer (3+ Yrs Exp)
             </span>
           </motion.div>
 
@@ -31,7 +31,7 @@ export function Hero() {
               className="text-6xl md:text-[7rem] font-bold text-foreground tracking-tighter leading-[0.85] mb-6"
             >
               <span className="block">MURALI</span>
-              <span className="text-primary block mt-2">DHARAN</span>
+              <span className="text-primary block mt-2">DHARAN T</span>
             </motion.h1>
             
             <motion.p 
@@ -40,7 +40,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="text-xl md:text-2xl text-foreground font-medium max-w-xl leading-relaxed"
             >
-              Empowering brands through <span className="text-primary font-bold italic">high-performance</span> web development and <span className="text-primary font-bold italic">data-driven</span> digital marketing strategies.
+              Building <span className="text-primary font-bold italic">scalable enterprise applications</span> with Java, Spring Boot, Microservices, Kafka, and <span className="text-primary font-bold italic">modern React.js</span>.
             </motion.p>
           </div>
 
