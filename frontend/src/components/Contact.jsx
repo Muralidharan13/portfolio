@@ -120,7 +120,7 @@ export function Contact() {
             </div>
 
             <div className="pt-6 flex gap-6">
-              <a href="https://www.linkedin.com/in/muralidharan-t-95b279295/" target="_blank" rel="noopener noreferrer" className="px-6 py-2 rounded-full border border-border text-sm font-bold uppercase tracking-wide text-foreground bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all shadow-sm">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/muralidharan-t-8913b1429" target="_blank" rel="noopener noreferrer" className="px-6 py-2 rounded-full border border-border text-sm font-bold uppercase tracking-wide text-foreground bg-card hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all shadow-sm">LinkedIn</a>
             </div>
           </motion.div>
 

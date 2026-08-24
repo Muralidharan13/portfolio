@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="flex gap-4">
               <a
-                href="https://www.linkedin.com/in/muralidharan-t-95b279295/"
+                href="https://www.linkedin.com/in/muralidharan-t-8913b1429"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 bg-card shadow-sm border border-border rounded-lg text-xs font-bold uppercase tracking-wide hover:text-primary transition-colors"
